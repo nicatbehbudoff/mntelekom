@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MN Telekom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; }
+    .navbar-brand { font-weight:700; }
+    .price { font-size:1.1rem; font-weight:600; }
+    footer { padding:40px 0; color:#6c757d; }
+    .whats-btn { white-space:nowrap; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="#">MN Telekom</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#urunler">Məhsullar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#iletisim">Əlaqə</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="py-5 text-center bg-light border-bottom">
+  <div class="container">
+    <h1 class="display-6">Mobil Telefonların Topdan satışı</h1>
+    <p class="lead">Whatsapp üzərindən ele indi sifariş edin.</p>
+  </div>
+</header>
+
+<main class="container my-4" id="Məhsullar">
+  <div class="row g-3" id="productGrid">
+    <!-- Ürün kartları JS ile eklenecek -->
+  </div>
+</main>
+
+<section class="container my-5" id="iletisim">
+  <div class="p-4 bg-white border rounded">
+    <h3>Əlaqə</h3>
+    <p>WhatsApp: <strong><span id="shopPhoneDisplay"></span></strong></p>         
+    </div>
+</section>
+
+<footer class="text-center">
+  <div class="container">
+    <small>© <span id="year"></span> Bütün hüquqlar qorunur </small>
+  </div>
+</footer>
+
+<script>
+  // === AYARLAR ===
+  const SHOP_NAME   = "MN Telekom";
+  const SHOP_PHONE  = "994502159224"; // Örn: 99450XXXXXXX (ülke kodu dahil, + işareti YOK)
+
+  // Ürünlerinizi burada düzenleyin (resim yolu images/ klasöründen)
+  const PRODUCTS = [
+    { id: 1, name: "İphone 16 Pro 128 GB", price: 1580, currency: "AZN", image: "images/placeholder.png", desc: "Topdan qiymətinə. Qeydiyyatlı. 1 il rəsmi Almastore zəmanəti." },
+    { id: 2, name: "İphone 16 128 GB", price: 1080, currency: "AZN", image: "images/placeholder1.png", desc: "Topdan qiymətinə. Qeydiyyatlı. 1 il rəsmi Almastore zəmanəti." },
+    { id: 3, name: "İphone 16 Pro Max 128 GB", price: 1980, currency: "AZN", image: "images/placeholder2.png", desc: "Topdan qiymətinə. Qeydiyyatlı. 1 il rəsmi Almastore zəmanəti." }
+  ];
+
+  // === Uygulama ===
+  document.title = SHOP_NAME;
+  document.querySelector(".navbar-brand").textContent = SHOP_NAME;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("shopPhoneDisplay").textContent = "+" + SHOP_PHONE;
+  document.getElementById("instaLink").href = INSTAGRAM;
+
+  const grid = document.getElementById("productGrid");
+
+  function formatPrice(p, cur) { return new Intl.NumberFormat('tr-AZ', { style: 'currency', currency: cur }).format(p); }
+
+  PRODUCTS.forEach(p => {
+    const col = document.createElement("div");
+    col.className = "col-6 col-md-4 col-lg-3";
+    col.innerHTML = `
+      <div class="card h-100">
+        <img src="${p.image}" class="card-img-top" alt="${p.name}">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">${p.name}</h5>
+          <p class="text-muted small flex-grow-1">${p.desc || ""}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="price">${formatPrice(p.price, p.currency)}</div>
+            <a class="btn btn-success whats-btn" target="_blank" rel="noopener"
+               href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(`Salam, ${p.name} sifariş vermək istəyirəm. Qiymət: ${p.price} ${p.currency}`)}">
+               WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(col);
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
